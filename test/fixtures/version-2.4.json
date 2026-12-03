@@ -1,0 +1,265 @@
+{
+  "version": {
+    "id": "42",
+    "name": "2.4",
+    "released": false,
+    "archived": false,
+    "startDate": "2026-12-01",
+    "releaseDate": "2026-12-20",
+    "description": "Checkout reliability release"
+  },
+  "issues": [
+    {
+      "key": "PROJ-101",
+      "fields": {
+        "summary": "Retry abandoned payment intents",
+        "issuetype": {
+          "name": "Story"
+        },
+        "status": {
+          "name": "In Progress",
+          "statusCategory": {
+            "key": "indeterminate",
+            "name": "In Progress"
+          }
+        },
+        "priority": {
+          "name": "Medium"
+        },
+        "assignee": {
+          "accountId": "acc-priya",
+          "displayName": "Priya Raman"
+        },
+        "updated": "2026-11-20T10:00:00.000+0000",
+        "created": "2026-11-02T09:00:00.000+0000",
+        "timeoriginalestimate": 14400,
+        "issuelinks": []
+      }
+    },
+    {
+      "key": "PROJ-102",
+      "fields": {
+        "summary": "Checkout drops the coupon on retry",
+        "issuetype": {
+          "name": "Bug"
+        },
+        "status": {
+          "name": "To Do",
+          "statusCategory": {
+            "key": "new",
+            "name": "To Do"
+          }
+        },
+        "priority": {
+          "name": "Highest"
+        },
+        "assignee": null,
+        "updated": "2026-12-02T08:00:00.000+0000",
+        "created": "2026-11-28T15:00:00.000+0000",
+        "timeoriginalestimate": null,
+        "issuelinks": []
+      }
+    },
+    {
+      "key": "PROJ-103",
+      "fields": {
+        "summary": "Add idempotency key to the charge endpoint",
+        "issuetype": {
+          "name": "Task"
+        },
+        "status": {
+          "name": "Done",
+          "statusCategory": {
+            "key": "done",
+            "name": "Done"
+          }
+        },
+        "priority": {
+          "name": "High"
+        },
+        "assignee": {
+          "accountId": "acc-diego",
+          "displayName": "Diego Salas"
+        },
+        "updated": "2026-11-30T12:00:00.000+0000",
+        "created": "2026-11-05T09:00:00.000+0000",
+        "timeoriginalestimate": 7200,
+        "issuelinks": [
+          {
+            "id": "link-1",
+            "type": {
+              "name": "Blocks",
+              "inward": "is blocked by",
+              "outward": "blocks"
+            },
+            "outwardIssue": {
+              "key": "PROJ-201",
+              "fields": {
+                "summary": "Charge service migration",
+                "status": {
+                  "statusCategory": {
+                    "key": "done",
+                    "name": "Done"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "PROJ-104",
+      "fields": {
+        "summary": "Refund flow tolerates a partial capture",
+        "issuetype": {
+          "name": "Story"
+        },
+        "status": {
+          "name": "In Progress",
+          "statusCategory": {
+            "key": "indeterminate",
+            "name": "In Progress"
+          }
+        },
+        "priority": {
+          "name": "Medium"
+        },
+        "assignee": {
+          "accountId": "acc-priya",
+          "displayName": "Priya Raman"
+        },
+        "updated": "2026-12-03T06:00:00.000+0000",
+        "created": "2026-11-10T09:00:00.000+0000",
+        "timeoriginalestimate": 21600,
+        "issuelinks": [
+          {
+            "id": "link-2",
+            "type": {
+              "name": "Blocks",
+              "inward": "is blocked by",
+              "outward": "blocks"
+            },
+            "outwardIssue": {
+              "key": "PLAT-202",
+              "fields": {
+                "summary": "Ledger v2 partial capture support",
+                "status": {
+                  "statusCategory": {
+                    "key": "indeterminate",
+                    "name": "In Progress"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "PROJ-105",
+      "fields": {
+        "summary": "Document the new webhook retry policy",
+        "issuetype": {
+          "name": "Story"
+        },
+        "status": {
+          "name": "To Do",
+          "statusCategory": {
+            "key": "new",
+            "name": "To Do"
+          }
+        },
+        "priority": {
+          "name": "Low"
+        },
+        "assignee": null,
+        "updated": "2026-11-29T10:00:00.000+0000",
+        "created": "2026-11-12T09:00:00.000+0000",
+        "timeoriginalestimate": null,
+        "issuelinks": []
+      }
+    },
+    {
+      "key": "PROJ-106",
+      "fields": {
+        "summary": "Backfill the retry metrics dashboard",
+        "issuetype": {
+          "name": "Task"
+        },
+        "status": {
+          "name": "Done",
+          "statusCategory": {
+            "key": "done",
+            "name": "Done"
+          }
+        },
+        "priority": {
+          "name": "Medium"
+        },
+        "assignee": {
+          "accountId": "acc-diego",
+          "displayName": "Diego Salas"
+        },
+        "updated": "2026-11-27T11:00:00.000+0000",
+        "created": "2026-11-07T09:00:00.000+0000",
+        "timeoriginalestimate": 3600,
+        "issuelinks": []
+      }
+    },
+    {
+      "key": "PROJ-107",
+      "fields": {
+        "summary": "Fix the missing currency on the receipt email",
+        "issuetype": {
+          "name": "Bug"
+        },
+        "status": {
+          "name": "Done",
+          "statusCategory": {
+            "key": "done",
+            "name": "Done"
+          }
+        },
+        "priority": {
+          "name": "High"
+        },
+        "assignee": {
+          "accountId": "acc-priya",
+          "displayName": "Priya Raman"
+        },
+        "updated": "2026-11-25T09:00:00.000+0000",
+        "created": "2026-11-09T09:00:00.000+0000",
+        "timeoriginalestimate": 1800,
+        "issuelinks": []
+      }
+    },
+    {
+      "key": "PROJ-108",
+      "fields": {
+        "summary": "Add a kill switch for the retry worker",
+        "issuetype": {
+          "name": "Story"
+        },
+        "status": {
+          "name": "To Do",
+          "statusCategory": {
+            "key": "new",
+            "name": "To Do"
+          }
+        },
+        "priority": {
+          "name": "Medium"
+        },
+        "assignee": {
+          "accountId": "acc-diego",
+          "displayName": "Diego Salas"
+        },
+        "updated": "2026-12-02T13:00:00.000+0000",
+        "created": "2026-11-14T09:00:00.000+0000",
+        "timeoriginalestimate": 7200,
+        "issuelinks": []
+      }
+    }
+  ]
+}

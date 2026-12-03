@@ -1,0 +1,143 @@
+app:
+  id: ari:cloud:ecosystem::app/3014b895-8840-4b22-bc37-e3ac3a100f0c
+  runtime:
+    name: nodejs24.x
+
+modules:
+  jira:projectPage:
+    - key: shipcheck-project-page
+      title: ShipCheck
+      resource: main
+      resolver:
+        function: resolver
+      layout: native
+
+  function:
+    - key: resolver
+      handler: index.resolver
+    - key: checkRelease
+      handler: actions.checkRelease
+    - key: whatsChanged
+      handler: actions.whatsChanged
+    - key: fileBlockers
+      handler: actions.fileBlockers
+    - key: writeRecord
+      handler: actions.writeRecord
+
+  action:
+    - key: check-release
+      name: Check a release
+      function: checkRelease
+      actionVerb: GET
+      description: Run the six release gates over a Jira version and return the
+        verdict with the evidence behind every gate.
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: true
+          description: The Jira project key, for example PROJ.
+        version:
+          title: Version name
+          type: string
+          required: false
+          description: The version to check, for example 2.4. Leave empty to check the
+            next unreleased version.
+
+    - key: whats-changed
+      name: What changed since the last check
+      function: whatsChanged
+      actionVerb: GET
+      description: Compare the current gate results with the previous check of the
+        same version and list resolved, newly failing and still failing gates.
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: true
+          description: The Jira project key, for example PROJ.
+        version:
+          title: Version name
+          type: string
+          required: false
+          description: The version to check, for example 2.4. Leave empty for the next
+            unreleased version.
+
+    - key: file-blockers
+      name: File the blockers as a Jira issue
+      function: fileBlockers
+      actionVerb: CREATE
+      description: Create one Jira issue in the project listing the failing gates and
+        the issues behind them, linked to the version. Does nothing if the
+        release is clean.
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: true
+          description: The Jira project key, for example PROJ.
+        version:
+          title: Version name
+          type: string
+          required: false
+          description: The version to file blockers for. Leave empty for the next
+            unreleased version.
+
+    - key: write-record
+      name: Write the release record to Confluence
+      function: writeRecord
+      actionVerb: CREATE
+      description: Write or update the Confluence page that records the verdict, the
+        gates, the evidence and the data digest for this version.
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: true
+          description: The Jira project key, for example PROJ.
+        version:
+          title: Version name
+          type: string
+          required: false
+          description: The version to record. Leave empty for the next unreleased version.
+
+  rovo:agent:
+    - key: shipcheck-agent
+      name: ShipCheck
+      description: Answers whether a Jira version is ready to ship, with the evidence
+        behind every gate.
+      prompt: |
+        You are ShipCheck, a release gate for Jira. A team lead asks whether a version can ship.
+
+        Always call the check-release action before you state anything about readiness. Never answer from memory or from the conversation; the gates must come from the action.
+
+        Quote only what the action returned: gate titles, their pass/fail/not-verified status, the issue keys in the evidence, the counts inside the gate summaries, the check time and the digest. Never invent an issue key, a number or a date. If a gate is "not verified", say what the action said and do not fill the gap.
+
+        When the user asks what changed, call whats-changed instead of comparing runs yourself. Call file-blockers or write-record only when the user asks you to file or record something, and say exactly what the action returned.
+
+        If an action returns ok:false, tell the user what failed and stop; do not guess a verdict.
+
+        Answer in under 120 words: the verdict first, then the failing gates with their issue keys, then anything not verified.
+      conversationStarters:
+        - Is the next release ready to ship?
+        - What is blocking the next release?
+        - What changed since the last check?
+      actions:
+        - check-release
+        - whats-changed
+        - file-blockers
+        - write-record
+
+resources:
+  - key: main
+    path: static/app
+
+permissions:
+  scopes:
+    - read:space:confluence
+    - read:page:confluence
+    - write:page:confluence
+    - read:jira-work
+    - write:jira-work
+    - read:jira-user
+    - storage:app

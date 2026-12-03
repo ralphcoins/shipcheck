@@ -1,0 +1,30 @@
+{
+  "name": "shipcheck",
+  "version": "0.1.0",
+  "description": "A release gate for Jira that leaves an evidence record in Confluence.",
+  "private": true,
+  "license": "MIT",
+  "main": "src/index.js",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "build:ui": "node scripts/build-ui.mjs",
+    "harness": "node scripts/harness.mjs",
+    "check:manifest": "node scripts/check-manifest.cjs",
+    "check:bundle": "node scripts/check-bundle.cjs",
+    "check": "npm test && npm run check:manifest && npm run check:bundle"
+  },
+  "dependencies": {
+    "@forge/api": "^8.5.1",
+    "@forge/bridge": "^7.4.0",
+    "@forge/resolver": "^2.0.2"
+  },
+  "devDependencies": {
+    "ajv": "^8.20.0",
+    "esbuild": "^0.28.2",
+    "playwright": "^1.65.2",
+    "yaml": "^2.9.1"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

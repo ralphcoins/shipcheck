@@ -1,0 +1,7 @@
+node_modules/
+.DS_Store
+*.log
+.harness/
+
+# captured live payloads from the demo site
+test/fixtures/live-*.json
