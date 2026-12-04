@@ -111,7 +111,7 @@ Scopes requested: `read:jira-work`, `write:jira-work`, `read:jira-user` (Jira), 
 
 - **It reads a version, not a codebase.** ShipCheck knows what Jira and Confluence know. A blocker that nobody linked is invisible to it.
 - **Estimates depend on Jira time tracking.** A project that does not use it gets *not verified*, not a pass.
-- **The Rovo agent needs Rovo on the site.** The project page works without it.
+- **The Rovo agent needs Rovo on the site.** The project page works without it. On a site where the app is installed on both Jira and Confluence, Rovo's agent browser listed two entries named ShipCheck; the manifest declares one `rovo:agent`, and one entry per product install is the likely cause (not verified).
 - **The record is written in the space the user picks.** There is no organisation-wide default yet.
 - **Two write actions, both explicit.** Filing the follow-up issue and writing the record only happen when the user clicks, or asks the agent to.
 

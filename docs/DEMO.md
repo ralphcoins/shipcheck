@@ -10,5 +10,7 @@ What the captures show, in order:
 4. The same blocking link in Jira's own issue view, which matches the evidence.
 5. Ask Rovo opened on the page with the ShipCheck agent, the question "Is SHIP 2.4 ready to ship?", and an answer carrying the same gates, issue keys, check time and digest as the page.
 6. Two frames from the developer console: Distribution ("Sharing with anyone") and the Jira and Confluence installation link, labelled as captured earlier.
+7. A judge-style install on 2026-12-04 through the public installation link on one-atlas-liti: "Installation successful" for Jira and Confluence.
+8. The write path in the real page: Write decision record to Confluence ("Record updated: Release record: SHIP 2.4 (v2)", on a page that existed from an earlier test), File blockers in Jira ("Filed SHIP-9"), the resulting Confluence page and the Jira issue, and the Confluence version comparison of the next record with the section "What changed since the last record: No gate changed state".
 
 Every caption describes only what its frame shows. Anything not clicked in a capture is said so in the caption.
