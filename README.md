@@ -49,13 +49,17 @@ Three things beyond the checklist:
 
 The app declares a `rovo:agent` with four `action` modules that call the same service as the page. The agent's prompt *instructs* it to quote only what the actions returned, and the actions return gate results, counts and issue keys — no prose for it to embellish. A prompt is an instruction, not an enforcement mechanism: what keeps the numbers honest is that the actions carry them, not that the model is forbidden to add any.
 
-**No Rovo Chat transcript is shown here: none has been captured.** Rovo has not been exercised on this app yet, because the demo site needs a signed-in browser. What is shown below is the answer the `check-release` action returns, composed by hand from `evidence/replay.log` — it is the text the agent has to work from, not proof of what the agent said.
+**Captured on 2026-12-04.** The demo video shows the agent running in Ask Rovo on the demo site, scoped to the ShipCheck page. Asked "Is SHIP 2.4 ready to ship?", it answered with the action's gates, issue keys, check time and data digest. The page showed the same digest prefix. This is the answer as it appears in the capture, shortened:
 
 ```
 You: Is SHIP 2.4 ready to ship?
-ShipCheck: Not ready to ship. Unresolved blockers failed: SHIP-4 is blocked by
-PLAT-33510 (In Progress). Open high-priority bugs failed: SHIP-2 (Highest).
-Checked 2026-12-03 07:53 UTC, digest 8b6b1719584f…
+ShipCheck: Not ready to ship: 2 release-blocking gates failed.
+Failing Gates:
+- Unresolved blockers (High): 1 blocking link. Evidence: SHIP-4 is blocked by PLAT-33510.
+- Open high-priority bugs (High): 1 open bug. Evidence: SHIP-2.
+- Unassigned work (Medium): 2 open issues have no assignee. Evidence: SHIP-2, SHIP-5.
+Passed: Work with no recent activity; Release date (scheduled for 2026-12-20).
+Check Time: 2026-12-04T07:32:18Z   Digest: 52ffe26317ab…
 ```
 
 ## Setup
@@ -125,7 +129,7 @@ The pure core (`src/core/`) has no I/O: gates, verdict, digest and the Confluenc
 
 ## Built with AI
 
-ShipCheck was written for Codegeist 2026 by an AI coding agent (Capy, running a DeepSeek model) under the direction of its human author, who set the scope, reviewed the result and submits it. The app's runtime behaviour is deterministic code: no model runs when a gate is evaluated.
+ShipCheck was written for Codegeist 2026 by Capy, an AI coding agent, under the direction of its human author, who set the scope, reviewed the result and submits it. Capy used several models during the build: DeepSeek V4.1 Flash, OpenAI GPT-6.1 Terra and Anthropic Claude Sonnet 5.5, and the package was reviewed by Claude models. The app's runtime behaviour is deterministic code: no model runs when a gate is evaluated.
 
 ## Licence
 

@@ -1,6 +1,6 @@
 # Devpost submission — field by field
 
-Replace the two placeholders (`VIDEO_URL`, `INSTALL_LINK`) when they exist. Everything else is final text.
+The video link and the installation link are pasted into the form by the owner and are not kept in this repository. Everything else is final text.
 
 ## Project name
 
@@ -20,7 +20,7 @@ Best Agents — Rovo/Assignable agents
 
 ## Video demo
 
-`VIDEO_URL` (public YouTube, 2:45, captions burned in, no voice)
+Public YouTube link (under five minutes, captions burned in, no voice)
 
 ## Repository
 
@@ -28,7 +28,7 @@ https://github.com/ralphcoins/shipcheck
 
 ## Try it out (installation link)
 
-`INSTALL_LINK`
+The installation link from the developer console (Distribution)
 
 ### Judge instructions (paste into "try it out" or the additional-info field)
 
@@ -89,7 +89,7 @@ The verdict is a count, not a score: **Not ready to ship** when a high gate fail
 
 Then it acts:
 
-- **The decision record.** One click writes a Confluence page with the verdict, the gate table, the evidence links, the policy thresholds and a SHA-256 over a normalised snapshot of the fields the gates read. Running the check again updates the same page and shows what changed **since the previous record**: resolved, newly failing, new issues, cleared issues. That is the part no checklist app does.
+- **The decision record.** One click writes a Confluence page with the verdict, the gate table, the evidence links, the policy thresholds and a SHA-256 over a normalised snapshot of the fields the gates read. Running the check again updates the same page and shows what changed **since the previous record**: resolved, newly failing, new issues, cleared issues. Checklist apps record what people said; this records what the data said.
 - **The follow-up issue.** One click files a Jira issue naming the version and listing the failing gates, labelled, and only once per version — without a fix version, so the issue stays out of the release it is measuring.
 - **The agent.** The app ships a Rovo agent with four actions (check a release, what changed, file the blockers, write the record). The agent is instructed to state only what those actions returned, so its answer carries the same gate results, issue keys and digest as the page.
 
@@ -99,7 +99,7 @@ The core is pure functions over data — gates, verdict, digest diff, and the Co
 
 The page is a Forge Custom UI app rendered inside the Jira project page. The Rovo actions call the same service as the page, so the agent and the UI can never disagree.
 
-**AI disclosure.** ShipCheck was built by an AI coding agent (Capy, running a DeepSeek model) under the direction of its human author, who set the scope, reviewed the result and submits it. The app's runtime behaviour is deterministic code: no model runs when a gate is evaluated, and the Rovo agent is instructed to quote only what its actions returned.
+**AI disclosure.** ShipCheck was built by Capy, an AI coding agent, under the direction of its human author, who set the scope, reviewed the result and submits it. Capy used several models during the build: DeepSeek V4.1 Flash, OpenAI GPT-6.1 Terra and Anthropic Claude Sonnet 5.5, and the package was reviewed by Claude models. The app's runtime behaviour is deterministic code: no model runs when a gate is evaluated, and the Rovo agent is instructed to quote only what its actions returned.
 
 ### Challenges
 

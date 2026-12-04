@@ -1,35 +1,14 @@
-# Demo recording plan
+# Demo video
 
-Rules for this video: under five minutes, uploaded to YouTube and public, footage of the project working, no voice from the owner, **burned-in captions throughout** (the Mistake from MintCheck: a silent screen recording that the package called "captioned").
+The submission video is a captioned walkthrough with no voice and no person. It is built from real browser captures of ShipCheck on a Jira Cloud demo site (project SHIP, version 2.4), with a title card and a closing card. It is under five minutes, as the Codegeist rules ask, and it is published on YouTube for the submission.
 
-Target: **2:45**, 1280×720, H.264, under 40 MB, no audio track. Every caption is written below, so the recording session is a checklist rather than a performance.
+What the captures show, in order:
 
-Preconditions on the dev site: project `SHIP` with version `2.4`, eight issues in the shape of `test/fixtures/version-2.4.json` (PROJ → SHIP), a Confluence space `ENG`, Rovo Chat enabled.
+1. The ShipCheck project page with version 2.4 selected and the verdict, "Not ready to ship": 2 passed, 3 failed, 1 warning, 0 unverified.
+2. Run check pressed, and the check finishing with the same verdict.
+3. The gates with their evidence opened: SHIP-4 is blocked by PLAT-33510 (In Progress), SHIP-2 is a Highest-priority open bug, SHIP-2 and SHIP-5 have no assignee, estimates are a warning, the release date passed.
+4. The same blocking link in Jira's own issue view, which matches the evidence.
+5. Ask Rovo opened on the page with the ShipCheck agent, the question "Is SHIP 2.4 ready to ship?", and an answer carrying the same gates, issue keys, check time and digest as the page.
+6. Two frames from the developer console: Distribution ("Sharing with anyone") and the Jira and Confluence installation link, labelled as captured earlier.
 
-| Time | Screen | Caption (burned in) |
-| --- | --- | --- |
-| 0:00 | Title card | **ShipCheck — a release gate for Jira that leaves evidence.** |
-| 0:04 | Title card | Codegeist 2026 · Apps for Software Teams · Best Agents bonus |
-| 0:08 | Jira project, version 2.4 selected | Release day: is 2.4 ready, what is blocking it, and what did we know when we said yes? |
-| 0:16 | ShipCheck project page, first load | Open ShipCheck on the project. It reads the version and its issues, and runs six gates. |
-| 0:24 | Verdict banner | **Not ready to ship.** The verdict is a count, not a score: two release-blocking gates failed. |
-| 0:32 | Gate list | Six gates over the data Jira already has: blockers, critical bugs, stale work, ownership, estimates, release date. |
-| 0:42 | Blockers gate expanded | Every gate carries its evidence. SHIP-4 is blocked by PLAT-33510, which is still In Progress. |
-| 0:52 | Critical bugs gate expanded | A Highest-priority bug is open in the version: SHIP-2. |
-| 1:00 | Unassigned gate | Two open issues have no owner. The count comes from the fields, not from a model. |
-| 1:08 | Space picker and "Write decision record to Confluence" | Pick the Engineering Support space, then one click writes the decision record to Confluence. |
-| 1:16 | Confluence record page | The record: the verdict, every gate, the issue links, the thresholds — and a SHA-256 over the normalised data the verdict was computed from. |
-| 1:30 | Record page, scrolled to bottom | "What this record is" — so a reader in six months knows what "pass" meant and whether the data moved. |
-| 1:40 | Jira: close SHIP-2 | Fix one thing: SHIP-2 is done. |
-| 1:46 | Back to ShipCheck, Run check | Run the same check again. |
-| 1:52 | Changed strip | **Since the last check on this page: 1 gate resolved.** The diff is computed from the stored run, not remembered. |
-| 2:00 | Record page updated | The same Confluence page was updated, not duplicated, and now shows what changed. |
-| 2:10 | Rovo Chat | Ask the same question in Rovo: *Is SHIP 2.4 ready to ship?* |
-| 2:18 | Agent answer | The agent calls the same action and answers with the same gates, counts and issue keys. It is instructed to quote only what the action returned; the numbers come from the action, not the model. |
-| 2:30 | Agent: what changed? | *What changed since the last check?* — the agent reads the diff action, not the page. |
-| 2:38 | Title card | Install link in the submission. Six gates, one record, no invented numbers. |
-| 2:44 | Title card | MIT licensed · built with AI under human direction |
-
-Recording method: Playwright script (`scripts/record.mjs`, to be written once the site exists) driving Chromium, with each caption drawn as an overlay element before the screenshot for that step; frames assembled with ffmpeg at 5 fps and captions burned into the frames rather than a subtitle track, so they survive any player.
-
-Rules to honour while recording: no third-party trademarks or music; the Atlassian UI is the product environment, which the rules require; no personal data of the owner in frame (use the demo account's display name only).
+Every caption describes only what its frame shows. Anything not clicked in a capture is said so in the caption.
