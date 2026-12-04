@@ -1,4 +1,4 @@
-const Resolver = require("@forge/resolver");
+const Resolver = require("@forge/resolver").default;
 const service = require("./service");
 
 const resolver = new Resolver();
@@ -43,4 +43,4 @@ resolver.define("fileBlockers", async (req) => {
   return service.fileBlockers(projectKey, versionId);
 });
 
-module.exports = { resolver };
+module.exports = { resolver: resolver.getDefinitions() };
