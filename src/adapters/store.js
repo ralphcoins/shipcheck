@@ -1,4 +1,4 @@
-const { storage } = require("@forge/api");
+const { kvs: storage } = require("@forge/kvs");
 
 /**
  * Forge app storage keeps the previous run per version (for the diff) and the

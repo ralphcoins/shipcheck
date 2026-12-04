@@ -61,6 +61,7 @@ const forgeStub = {
 const originalLoad = Module._load;
 Module._load = function (request) {
   if (request === "@forge/api") return forgeStub;
+  if (request === "@forge/kvs") return { kvs: forgeStub.storage };
   return originalLoad.apply(this, arguments);
 };
 const service = require(resolve(root, "src/service.js"));
