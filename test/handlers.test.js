@@ -11,6 +11,7 @@ test("bundled Forge handlers execute with authenticated APIs and KVS", async () 
     requests.push([path, init.method || "GET"]);
     if (path.includes("/versions")) return response([fixture.version]);
     if (path.includes("/search/jql")) return response({ issues: fixture.issues });
+    if (path.endsWith("/issuetype")) return response([{ name: "Bug" }, { name: "Task" }]);
     if (path.includes("/priority")) return response([{ name: "High" }, { name: "Highest" }]);
     if (path.includes("/serverInfo")) return response({ baseUrl: "https://example.atlassian.net" });
     if (path.includes("/spaces")) return response({ results: [{ id: "1", key: "ENG", name: "Engineering" }] });

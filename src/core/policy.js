@@ -7,6 +7,7 @@ const DEFAULT_POLICY = {
   criticalPriorities: ["Highest", "High"],
   blockerLinkPhrases: ["is blocked by"],
   blockerLinkTypes: ["Blocks"],
+  bugTypes: ["Bug"],
   doneCategory: "Done",
   inProgressCategory: "In Progress",
   maxIssues: 2000,

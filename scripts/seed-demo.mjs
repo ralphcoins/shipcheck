@@ -193,11 +193,27 @@ async function main() {
   const refund = created.refund;
   const ledger = created.ledger;
   if (refund && ledger) {
-    await api("POST", "/rest/api/3/issueLink", {
-      type: { name: "Blocks" },
-      inwardIssue: { key: refund },
-      outwardIssue: { key: ledger },
-    }).catch((error) => console.log(`link skipped: ${error.message}`));
+    // In the create call, inwardIssue is the issue that BLOCKS and outwardIssue is
+    // the issue that is blocked: inwardIssue=PLAT, outwardIssue=SHIP reads
+    // "SHIP is blocked by PLAT" on the SHIP issue, whose payload then carries
+    // inwardIssue=PLAT. An earlier version of this script passed them the other
+    // way round, which made SHIP "block" PLAT; a link like that is removed first.
+    const existing = await api("GET", `/rest/api/3/issue/${refund}?fields=issuelinks`);
+    for (const link of existing.fields?.issuelinks ?? []) {
+      if (link.type?.name === "Blocks" && link.outwardIssue?.key === ledger) {
+        await api("DELETE", `/rest/api/3/issueLink/${link.id}`);
+        console.log(`removed reversed link ${link.id}: ${refund} blocks ${ledger}`);
+      }
+    }
+    const current = await api("GET", `/rest/api/3/issue/${refund}?fields=issuelinks`);
+    const already = (current.fields?.issuelinks ?? []).some((link) => link.type?.name === "Blocks" && link.inwardIssue?.key === ledger);
+    if (!already) {
+      await api("POST", "/rest/api/3/issueLink", {
+        type: { name: "Blocks" },
+        inwardIssue: { key: ledger },
+        outwardIssue: { key: refund },
+      });
+    }
     console.log(`linked ${refund} is blocked by ${ledger}`);
   }
 

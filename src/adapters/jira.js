@@ -110,6 +110,13 @@ async function listPriorities() {
   return (Array.isArray(data) ? data : []).map((priority) => priority.name).filter(Boolean);
 }
 
+/** The issue type names this site defines, so "no bugs" can be told from "this site has no type called Bug". */
+async function listIssueTypes() {
+  const response = await asUser().requestJira(route`/rest/api/3/issuetype`);
+  const data = await readJson(response, "Reading site issue types");
+  return (Array.isArray(data) ? data : []).map((type) => type.name).filter(Boolean);
+}
+
 async function siteInfo() {
   const response = await asUser().requestJira(route`/rest/api/3/serverInfo`);
   const data = await readJson(response, "Reading site information");
@@ -159,6 +166,7 @@ module.exports = {
   searchIssues,
   siteInfo,
   listPriorities,
+  listIssueTypes,
   createIssue,
   defaultIssueType,
   jqlForVersion,

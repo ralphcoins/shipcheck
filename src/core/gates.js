@@ -68,9 +68,10 @@ function blockersGate(issues, policy) {
   };
 }
 
-function criticalBugsGate(issues, policy, sitePriorities) {
+function criticalBugsGate(issues, policy, sitePriorities, siteIssueTypes) {
+  const bugTypes = policy.bugTypes ?? ["Bug"];
   const open = issues.filter(
-    (i) => i.type === "Bug" && i.statusCategory !== policy.doneCategory && policy.criticalPriorities.includes(i.priority),
+    (i) => bugTypes.includes(i.type) && i.statusCategory !== policy.doneCategory && policy.criticalPriorities.includes(i.priority),
   );
   const base = {
     id: "critical_bugs",
@@ -83,6 +84,17 @@ function criticalBugsGate(issues, policy, sitePriorities) {
   const configuredExist = Array.isArray(sitePriorities) && sitePriorities.length
     ? policy.criticalPriorities.some((name) => sitePriorities.includes(name))
     : issues.some((i) => policy.criticalPriorities.includes(i.priority));
+  if (Array.isArray(siteIssueTypes) && siteIssueTypes.length && !bugTypes.some((name) => siteIssueTypes.includes(name))) {
+    return {
+      ...base,
+      status: "not_verified",
+      summary: `This site has no issue type named ${bugTypes.join(" or ")}, so this gate cannot tell which issues are bugs.`,
+      reason: "the site has no issue type matching the configured bug types",
+      count: null,
+      evidence: [],
+      findings: [],
+    };
+  }
   if (!configuredExist && issues.length > 0) {
     return {
       ...base,
@@ -253,7 +265,7 @@ function unevaluated(gates, truncated) {
  * @param {object} input { version, issues, now, policy, truncated, sitePriorities }
  * @returns {object[]} gates in report order
  */
-function evaluateGates({ version, issues, now = new Date(), policy, truncated = 0, sitePriorities = null }) {
+function evaluateGates({ version, issues, now = new Date(), policy, truncated = 0, sitePriorities = null, siteIssueTypes = null }) {
   if (truncated > 0) {
     const skeleton = [
       { id: "blockers", title: "Unresolved blockers", question: "Is any issue in this release still waiting on work that is not done?", severity: "high" },
@@ -267,7 +279,7 @@ function evaluateGates({ version, issues, now = new Date(), policy, truncated = 
   }
   return [
     blockersGate(issues, policy),
-    criticalBugsGate(issues, policy, sitePriorities),
+    criticalBugsGate(issues, policy, sitePriorities, siteIssueTypes),
     staleWorkGate(issues, policy, now),
     unassignedGate(issues, policy),
     estimatesGate(issues, policy),

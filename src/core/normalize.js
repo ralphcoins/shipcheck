@@ -26,33 +26,48 @@ function assigneeOf(issue) {
 }
 
 /**
- * Jira's issue links are directional by phrase, and a link entry names the slot
- * the *other* issue sits in. So the description that applies to this issue is
- * the opposite one: a link whose outward issue is present means this issue holds
- * the inward slot and reads "is blocked by" that issue. Confirmed against a live
- * Cloud site: creating a link with inwardIssue = A, outwardIssue = B makes A
- * read "is blocked by B", and A's payload shows B as its outward issue.
+ * Each entry in an issue's own `issuelinks` names the OTHER issue, in the slot
+ * that other issue occupies: `inwardIssue` or `outwardIssue`. The description
+ * that applies to *this* issue toward that issue is the one of the same name on
+ * the link type. So on a "Blocks" link (inward "is blocked by", outward
+ * "blocks"):
+ *
+ *   - `inwardIssue: X`  -> type.inward  -> this issue "is blocked by" X
+ *   - `outwardIssue: X` -> type.outward -> this issue "blocks" X
+ *
+ * Checked against real payloads from a Cloud site (see
+ * test/fixtures/real-links-seed-as-created.json): SHIP-4 carries
+ * `outwardIssue: PLAT-33510` and the page reads "SHIP-4 blocks PLAT-33510";
+ * PLAT-33510 carries `inwardIssue: SHIP-4` and reads "is blocked by SHIP-4".
+ *
+ * Direction is therefore taken from the link type's own inward and outward
+ * wording, so a custom type that says "is blocked by" on its outward side works
+ * too. A type listed in `blockerLinkTypes` whose wording has been renamed
+ * (neither side matches a blocker phrase) falls back to the built-in
+ * convention for that type: the inward side is the blocked side.
  */
 function blockerLinks(issue, phrases) {
   const links = issue?.fields?.issuelinks ?? [];
   const out = [];
   const add = (other, direction) => {
     if (!other) return;
+    const key = other.fields?.status?.statusCategory?.key;
     out.push({
       key: other.key,
       summary: other.fields?.summary ?? "",
-      statusCategory: other.fields?.status?.statusCategory?.name ?? "Unknown",
+      statusCategory: CATEGORY_BY_KEY[key] ?? other.fields?.status?.statusCategory?.name ?? "Unknown",
       direction,
     });
   };
+  const wording = phrases.phrases ?? [];
   const types = phrases.types ?? [];
   for (const link of links) {
     const type = link.type ?? {};
-    // A type counts as a blocking type when its inward phrase says so or its
-    // name is one a site has renamed the description of.
-    const blockingType = phrases.phrases.includes(type.inward) || types.includes(type.name);
-    if (blockingType) add(link.outwardIssue, "inward");
-    if (phrases.phrases.includes(type.outward)) add(link.inwardIssue, "outward");
+    const inwardSaysBlocked = wording.includes(type.inward);
+    const outwardSaysBlocked = wording.includes(type.outward);
+    if (inwardSaysBlocked) add(link.inwardIssue, "inward");
+    if (outwardSaysBlocked) add(link.outwardIssue, "outward");
+    if (!inwardSaysBlocked && !outwardSaysBlocked && types.includes(type.name)) add(link.inwardIssue, "inward");
   }
   return out;
 }

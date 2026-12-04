@@ -162,7 +162,7 @@ test("a renamed blocking link type is still read as a blocker", () => {
         issuelinks: [
           {
             type: { name: "Blocks", inward: "is blocked by (hard)", outward: "blocks" },
-            outwardIssue: { key: "PLAT-9", fields: { summary: "other work", status: { statusCategory: { key: "indeterminate" } } } },
+            inwardIssue: { key: "PLAT-9", fields: { summary: "other work", status: { statusCategory: { key: "indeterminate" } } } },
           },
         ],
       },
@@ -194,4 +194,15 @@ test("a site without the configured priority names gets not verified", () => {
   ];
   const gates = evaluateGates({ version, issues, now: NOW, policy: DEFAULT_POLICY, sitePriorities: ["Blocker", "Critical", "Major", "Minor"] });
   assert.equal(gates.find((g) => g.id === "critical_bugs").status, "not_verified");
+});
+
+test("a site with no issue type called Bug gets not verified, not a pass", () => {
+  const version = { id: "42", name: "2.4", projectKey: "PROJ", releaseDate: "2026-12-20", released: false };
+  const issues = [
+    normalizeIssue({ key: "PROJ-1", fields: { summary: "x", issuetype: { name: "Defect" }, priority: { name: "Highest" }, status: { name: "To Do", statusCategory: { key: "new" } } } }, DEFAULT_POLICY),
+  ];
+  const gates = evaluateGates({ version, issues, now: NOW, policy: DEFAULT_POLICY, sitePriorities: ["Highest", "High"], siteIssueTypes: ["Story", "Defect", "Task"] });
+  const bugs = gates.find((g) => g.id === "critical_bugs");
+  assert.equal(bugs.status, "not_verified");
+  assert.match(bugs.summary, /no issue type named Bug/);
 });

@@ -92,7 +92,7 @@
               "inward": "is blocked by",
               "outward": "blocks"
             },
-            "outwardIssue": {
+            "inwardIssue": {
               "key": "PROJ-201",
               "fields": {
                 "summary": "Charge service migration",
@@ -140,7 +140,7 @@
               "inward": "is blocked by",
               "outward": "blocks"
             },
-            "outwardIssue": {
+            "inwardIssue": {
               "key": "PLAT-202",
               "fields": {
                 "summary": "Ledger v2 partial capture support",

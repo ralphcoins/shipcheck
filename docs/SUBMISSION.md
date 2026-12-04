@@ -95,7 +95,7 @@ Then it acts:
 
 ### How it is built
 
-The core is pure functions over data — gates, verdict, digest diff, and the Confluence renderer — with no I/O, which is why 41 unit tests cover every gate and every failure path without an Atlassian account. The adapters that call Jira and Confluence sit behind those functions: cursor-paginated JQL search with a fallback to the legacy endpoint, version discovery, issue creation, and Confluence page create/update with a v1 fallback for older sites.
+The core is pure functions over data — gates, verdict, digest diff, and the Confluence renderer — with no I/O, which is why 55 unit tests cover every gate and every failure path without an Atlassian account. The adapters that call Jira and Confluence sit behind those functions: cursor-paginated JQL search with a fallback to the legacy endpoint, version discovery, issue creation, and Confluence page create/update with a v1 fallback for older sites.
 
 The page is a Forge Custom UI app rendered inside the Jira project page. The Rovo actions call the same service as the page, so the agent and the UI can never disagree.
 

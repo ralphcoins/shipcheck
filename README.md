@@ -71,7 +71,7 @@ forge --version
 git clone https://github.com/ralphcoins/shipcheck.git shipcheck
 cd shipcheck
 npm install
-npm test                                    # 41 tests, no Atlassian account needed
+npm test                                    # 55 tests, no Atlassian account needed
 npm run check                               # tests, manifest schema, and a stale-bundle check
 npm run check:manifest                      # validates manifest.yml against the Forge schema
 npm run check:bundle                        # fails if static/app is older than ui/

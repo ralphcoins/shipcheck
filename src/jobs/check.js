@@ -13,7 +13,8 @@ async function runCheck({ jira, projectKey, versionId, now = new Date(), policy 
   const search = await jira.searchVersionIssues(projectKey, versionId, policy);
   const issues = search.issues;
   const sitePriorities = await jira.listPriorities().catch(() => null);
-  const gates = evaluateGates({ version, issues, now, policy, truncated: search.truncated ?? 0, sitePriorities });
+  const siteIssueTypes = await jira.listIssueTypes?.().catch(() => null) ?? null;
+  const gates = evaluateGates({ version, issues, now, policy, truncated: search.truncated ?? 0, sitePriorities, siteIssueTypes });
   const verdict = computeVerdict(gates);
   const snapshot = {
     version: {
